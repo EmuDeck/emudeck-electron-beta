@@ -245,6 +245,9 @@
     "portable": {
       "artifactName": "EmuDeck.exe"
     },
+    "toolsets": {
+      "appimage": "1.0.3"
+    },
     "linux": {
       "target": [
         "AppImage"
