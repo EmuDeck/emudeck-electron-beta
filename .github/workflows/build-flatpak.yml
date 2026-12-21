@@ -27,8 +27,6 @@ jobs:
     steps:
       - name: Checkout git repo
         uses: actions/checkout@v7
-        with:
-          submodules: recursive
 
       - name: Set channel
         if: inputs.channel != 'main'

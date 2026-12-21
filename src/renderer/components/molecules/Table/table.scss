@@ -1,0 +1,24 @@
+.table {
+  --table-padding: 10px;
+  --table-mb: var(--margin-elements);
+  --table-border: 1px solid var(--color-border-1);
+
+  --table-thead-bg-color: rgb(251, 109, 156);
+  --table-thead-color: white;
+
+  --table-td-bg-color: white;
+  --table-td-color: #444;
+
+  --table-td-bg-color-even: white;
+  --table-td-color-even: #efefef;
+}
+
+.table {
+  .emumodal & {
+    margin-bottom: 0;
+  }
+  [class^='alert--'] {
+    text-align: center;
+    color: #fff;
+  }
+}

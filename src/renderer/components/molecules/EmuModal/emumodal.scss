@@ -1,0 +1,148 @@
+.emumodal {
+  z-index: 99;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  margin: auto;
+  transition: 0.5s;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  &.is-shown {
+    opacity: 1;
+    transition: 0.5s;
+    pointer-events: all;
+    .emumodal__box {
+      margin-bottom: 0;
+      transition: 0.5s;
+    }
+  }
+
+  &__box {
+    -webkit-app-region: no-drag;
+    margin-bottom: -200vh;
+    background: var(--color-bg-1);
+    border-radius: 8px;
+    padding: 20px;
+    // display: flex;
+    // flex-direction: column;
+    border: 1px solid rgba(255, 255, 255, 0.104);
+    .h1,
+    .h2,
+    .h3,
+    .h4,
+    .h5,
+    .h6,
+    .lead,
+    p,
+    small,
+    li {
+      color: #fff !important;
+    }
+  }
+
+  &__header {
+    margin-bottom: 24px;
+  }
+  &__body {
+    flex: 1;
+    max-height: 50vh;
+    overflow: auto;
+  }
+  &__footer {
+    margin-top: 24px;
+    text-align: right;
+    .btn-simple {
+      margin-bottom: 0;
+    }
+  }
+  &--xs {
+    .emumodal__box {
+      max-width: 40vw;
+      max-height: 80vh;
+    }
+  }
+  &--sm {
+    .emumodal__box {
+      width: 50vw;
+    }
+  }
+  &--full {
+    .emumodal__header {
+      display: none;
+    }
+    .emumodal__box {
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      border: 0;
+      background: #000;
+    }
+    .emumodal__body {
+      max-height: 100%;
+      overflow: hidden;
+    }
+    .emumodal__footer {
+      margin-top: 12px;
+      display: none;
+    }
+  }
+  &--loading {
+    backdrop-filter: none;
+    justify-content: flex-end;
+    align-items: flex-end;
+    pointer-events: none;
+    .emumodal__header {
+      margin-bottom: var(--margin1);
+    }
+    .emumodal__box {
+      margin-right: 12px;
+      margin-bottom: 12px !important;
+      width: 40vw;
+      padding: 12px;
+      pointer-events: all;
+      .h4 {
+        font-size: 1.8rem;
+        line-height: 1.5rem;
+      }
+      p {
+        font-size: 1.4rem;
+        margin-bottom: var(--margin1);
+      }
+    }
+    .emumodal__footer {
+      margin-top: 0;
+      .progress {
+        margin-bottom: 0;
+      }
+    }
+  }
+  &--no-pointer {
+    pointer-events: none !important;
+  }
+}
+
+.embed-responsive {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 0;
+  .embed-responsive__item {
+    flex-grow: 1;
+    border: none;
+    margin: 0;
+    padding: 0;
+  }
+}

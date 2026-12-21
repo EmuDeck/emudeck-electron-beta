@@ -56,9 +56,4 @@ modules:
         branch: dev
         commit: b596d8f4a4f1f8e448e2446c1e92bfcbb51f64b4
 
-      - type: git
-        url: https://github.com/EmuDeck/emudeck-gui-components.git
-        commit: 53dbeb0c2c525808e31821246a1a99cf01665799
-        dest: src/renderer/components
-
       - generated-sources.json

@@ -1,0 +1,28 @@
+.sidebar--library {
+  .sidebar__elements {
+    img.icon {
+      width: auto;
+      left: calc(var(--icon-sm) / 2);
+      transform: translateX(-50%);
+      border-radius: 0;
+    }
+    .text {
+      padding-left: calc(var(--icon-sm) + 1.6rem);
+    }
+    .loader-circle {
+      --loader-circle-diameter: 12px;
+      --loader-circle-border: 2px;
+      --loader-circle-mb: 0;
+      --loader-circle-color: #fff;
+      display: inline-block;
+      vertical-align: middle;
+      margin-left: 8px;
+    }
+    .sidebar__back {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: var(--color-bg-4);
+    }
+  }
+}

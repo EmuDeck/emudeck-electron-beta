@@ -1,0 +1,243 @@
+@import 'components/utils/mixins/mixins.scss';
+.selector-menu {
+  display: flex;
+  flex-wrap: nowrap;
+  .lead {
+    margin-bottom: var(--margin1);
+  }
+  &__img {
+    margin-right: 20px;
+    // width: 55%;
+    text-align: right;
+    position: relative;
+    img,
+    .simple-carousel {
+      //min-height: 360px;
+      //max-width: 671px;
+      //max-height: calc(100vh - 290px);
+      max-height: 58vh;
+      width: auto;
+      // height: auto;
+      &.is-hidden {
+        display: none;
+      }
+    }
+    .simple-carousel {
+      width: 671px;
+    }
+    .is-hidden {
+      opacity: 0;
+      transition: 0.8s;
+      pointer-events: none;
+    }
+  }
+
+  &__text {
+    flex: 1;
+    margin-right: 16px;
+  }
+
+  &__options {
+    margin-bottom: var(--margin3);
+    ul {
+      display: flex;
+    }
+    li {
+      flex: 1;
+
+      & + li {
+        margin-left: 8px;
+      }
+    }
+
+    //   max-width: 100px;
+    &--full {
+      & > p {
+        display: none;
+      }
+    }
+  }
+
+  &__details {
+    li {
+      display: inline-block;
+      font-size: 1.6rem;
+      margin-bottom: 4px;
+      margin-right: 8px;
+      @include surface-d;
+      padding: 8px;
+      border-radius: 12px;
+    }
+  }
+
+  &.selector-menu--mini {
+    flex-direction: column;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.104);
+    background: rgba(255, 255, 255, 0.08);
+
+    .card {
+      padding: 6px;
+      margin-bottom: 0;
+      .h4 {
+        font-size: 1.5rem;
+        line-height: 1.5rem;
+        margin-bottom: 0;
+      }
+    }
+    .selector-menu__options {
+      max-width: 100%;
+    }
+    .selector-menu__img {
+      max-width: 220px;
+      img {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        &.is-hidden {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+.list-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: space-around;
+  // justify-content: space-between;
+  flex-direction: row;
+  height: 90%;
+  > li {
+    flex-basis: 45%;
+    margin-bottom: 50px;
+    li {
+      margin-bottom: 8px;
+    }
+  }
+}
+
+.list-grid {
+  .selector-menu__img.selector-menu__img {
+    max-width: 100%;
+    img,
+    .simple-carousel {
+      max-width: 100%;
+      min-height: 122px;
+      border-radius: 8px;
+    }
+  }
+
+  .h3 {
+    font-size: 1.5rem;
+    line-height: 1.5rem;
+  }
+  .selector-menu__options {
+    width: 100%;
+    max-width: 150px;
+    > p {
+      margin-bottom: 12px;
+      padding-bottom: 2px;
+
+      font-weight: bold;
+      line-height: 16px;
+      display: block;
+    }
+    ul {
+      display: flex;
+      flex-direction: column;
+      // li {
+      //   margin-right: 10px;
+      // }
+    }
+  }
+  .card {
+    padding: 6px;
+    margin-bottom: 0;
+  }
+  .selector-menu__details {
+    display: none;
+  }
+}
+
+.toggleContainer {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: 100%;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.6);
+  font-weight: bold;
+  color: #343434;
+  cursor: pointer;
+  border: 8px solid rgba(0, 0, 0, 0.6);
+}
+.toggleContainer::before {
+  content: '';
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  left: 0%;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f2ebff 24.09%, #e5d6ff 100%);
+  transition: all 0.3s;
+}
+.is-selected.toggleContainer::before {
+  left: 50%;
+}
+.toggleContainer div {
+  padding: 16px;
+  text-align: center;
+  z-index: 1;
+}
+.toggleCheckbox {
+  display: none;
+}
+.is-selected.toggleContainer div:first-child {
+  color: white;
+  transition: color 0.3s;
+}
+.is-selected.toggleContainer div:last-child {
+  color: #343434;
+  transition: color 0.3s;
+}
+.toggleContainer div:first-child {
+  color: #343434;
+  transition: color 0.3s;
+}
+.toggleContainer div:last-child {
+  color: white;
+  transition: color 0.3s;
+}
+
+.toggleCheckbox {
+  display: block;
+  border: 1px solid red;
+  height: 20px;
+  width: 20px;
+  -webkit-appearance: auto;
+}
+
+.list--customization {
+  flex: 0 1 50%;
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-right: 30px;
+  }
+  &__pill {
+    display: inline-block;
+    font-size: 1.6rem;
+    margin-bottom: 0px;
+
+    @include surface-d;
+    padding: 6px;
+    border-radius: 12px;
+  }
+}

@@ -1,0 +1,144 @@
+.header {
+  padding-top: 10px;
+  display: flex;
+  margin-bottom: var(--margin3);
+
+  &__logo {
+    &:after {
+      content: '';
+      display: inline-block;
+      height: 26px;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.2);
+      margin-left: 8px;
+    }
+    margin-right: 6px;
+  }
+
+  &__badge {
+    position: absolute;
+    z-index: 2;
+    top: 0px;
+    left: 0;
+    background: rgb(56, 128, 162);
+    width: 100%;
+    text-align: center;
+    font-weight: 600;
+    display: none;
+  }
+  &__dev {
+    background: rgb(251, 109, 156);
+    color: white;
+  }
+  &__early {
+    background: rgb(251, 225, 109);
+    color: #000;
+  }
+  &__accesibility {
+    margin-top: 4px;
+    -webkit-app-region: no-drag; /* Lang button fixes */
+    button {
+      margin-bottom: 0;
+    }
+  }
+  &__version {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    -webkit-app-region: no-drag;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  &__version-number {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    cursor: default;
+    small {
+      margin-bottom: 0;
+    }
+  }
+  &__channel {
+    -webkit-app-region: no-drag;
+    background: rgba(255, 255, 255, 0.06);
+    color: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    cursor: pointer;
+    margin-bottom: 0;
+    .icon {
+      display: none;
+    }
+    &::after {
+      content: '\25BE';
+      margin-left: 4px;
+    }
+  }
+  &__channel-option {
+    display: block;
+    width: 100%;
+    background: none;
+    border: 0;
+    padding: 4px 10px;
+    color: #000;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    &:hover,
+    &.is-selected {
+      background: rgba(0, 0, 0, 0.1);
+    }
+    &:active,
+    &:focus-visible {
+      background: rgba(0, 0, 0, 0.25);
+      outline: none;
+    }
+  }
+  &__version .dropdown__menu {
+    -webkit-app-region: no-drag;
+    width: auto;
+    min-width: 100%;
+    left: auto;
+    right: 0;
+    margin: 2px 0 0;
+    padding: 4px 0;
+    border-radius: 6px;
+    li {
+      margin: 0;
+      list-style: none;
+    }
+  }
+  &__flag {
+    width: 20px;
+    margin-left: 10px;
+    // .win32 & {
+    //   display: none;
+    // }
+  }
+  //Titles in front of animations
+  .h2 {
+    z-index: 10;
+    position: relative;
+    img {
+      height: 40px;
+      width: auto;
+      max-width: auto;
+    }
+  }
+}
+
+body[data-platform='linux'] .header__version {
+  right: 104px;
+}
+body[data-platform='win32'] .header__version {
+  right: 146px;
+}
