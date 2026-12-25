@@ -9,24 +9,11 @@ import Footer from 'components/organisms/Footer/Footer';
 import Card from 'components/molecules/Card/Card';
 import ChangeLog from 'components/organisms/Wrappers/ChangeLog';
 
-import img0 from 'assets/changelog/banner_bug.png';
-import img1 from 'assets/changelog/banner_steamframe.jpg';
-import img2 from 'assets/changelog/banner_dolphin.png';
-import img3 from 'assets/changelog/banner_resolution.png';
-import img4 from 'assets/changelog/banner_video.png';
-import img5 from 'assets/changelog/banner_automap.png';
-import img6 from 'assets/changelog/banner_steammachine.jpg';
-import img7 from 'assets/changelog/banner_gyro.png';
-import img8 from 'assets/changelog/banner_gyro.png';
-import img9 from 'assets/changelog/banner_dolphin.png';
-import img10 from 'assets/changelog/banner_dolphin.png';
-import img11 from 'assets/changelog/banner_dolphin.png';
-import img12 from 'assets/changelog/banner_dolphin.png';
-import img13 from 'assets/changelog/banner_dolphin.png';
-import img14 from 'assets/changelog/banner_dolphin.png';
-import img15 from 'assets/changelog/banner_dolphin.png';
-import img16 from 'assets/changelog/banner_dolphin.png';
-import img17 from 'assets/changelog/banner_dolphin.png';
+const changelogImages = require.context(
+  'assets/changelog',
+  false,
+  /\.(png|svg|jpe?g|gif)$/i,
+);
 
 function ChangeLogPage() {
   const { t, i18n } = useTranslation();
@@ -36,69 +23,14 @@ function ChangeLogPage() {
     disabledNext: false,
     disabledBack: false,
     current: 0,
-    img: img0,
     log: [],
     dom: undefined,
   });
-  const { disabledNext, disabledBack, current, img, log, dom } = statePage;
+  const { disabledNext, disabledBack, current, log, dom } = statePage;
   const { system, branch } = state;
 
-  const imgC0 = img0;
   const activeItem = (id) => {
-    let imgID;
-
-    switch (id) {
-      case 0:
-        imgID = img0;
-        break;
-      case 1:
-        imgID = img1;
-        break;
-      case 2:
-        imgID = img2;
-        break;
-      case 3:
-        imgID = img3;
-        break;
-      case 4:
-        imgID = img4;
-        break;
-      case 5:
-        imgID = img5;
-        break;
-      case 6:
-        imgID = img6;
-        break;
-      case 7:
-        imgID = img7;
-        break;
-      case 8:
-        imgID = img8;
-        break;
-      case 9:
-        imgID = img9;
-        break;
-      case 10:
-        imgID = img10;
-        break;
-      case 11:
-        imgID = img11;
-        break;
-      case 12:
-        imgID = img12;
-        break;
-      case 13:
-        imgID = img13;
-        break;
-      case 14:
-        imgID = img14;
-        break;
-      case 15:
-        imgID = img15;
-        break;
-    }
-
-    setStatePage({ ...statePage, current: id, img: imgID });
+    setStatePage({ ...statePage, current: id });
   };
 
   // Hide changelog after seen
@@ -171,7 +103,7 @@ function ChangeLogPage() {
                       onClick={() => activeItem(i)}
                       css={current === i && 'is-selected'}
                     >
-                      {item.image === 'true' && (
+                      {changelogImages.keys().includes(`./${item.image}`) && (
                         <div
                           style={{
                             maxHeight: 280,
@@ -180,7 +112,7 @@ function ChangeLogPage() {
                             borderRadius: 10,
                           }}
                         >
-                          <img src={img} alt="Image" />
+                          <img src={changelogImages(`./${item.image}`)} alt={item.title} />
                         </div>
                       )}
                       <p

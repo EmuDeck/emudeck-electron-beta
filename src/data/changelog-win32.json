@@ -1,47 +1,12 @@
 [
   {
-    "title": "2.7.2 Hotfixes",
+    "title": "QOL Fixes",
     "description": "<div style='text-align:left'><p>Improved app startup times</p><p>Fixed language icons not being clickable</p><p>Fixed ARMSX2 appearing in non ARM systems</p></div>",
-    "image": "true"
+    "image": "banner_bug.png"
   },
   {
-    "title": "Steam Frame",
-    "description": "Initial support for the Steam Frame",
-    "image": "true"
-  },
-  {
-    "title": "RetroAchievements",
-    "description": "EmuDeck now uses the RetroAchievements new API and we've added support for Dolphin RetroAchievements setup",
-    "image": "true"
-  },
-  {
-    "title": "Resolution selector",
-    "description": "Change the resolution of more emulators from within EmuDeck, added PPSSPP, Xemu, Vita3K, Azahar and PrimeHack. Fixed a bug where resolutions weren't being applied on installation.",
-    "image": "true"
-  },
-  {
-    "title": "Embedded videos",
-    "description": "Fixed the youtube video error on embedded videos in the app",
-    "image": "true"
-  },
-  {
-    "title": "EmuDeck Compressor",
-    "description": "Fixed an issue where EmuDeck Compresor couldn't be launched from the EmuDeck app",
-    "image": "false"
-  },
-  {
-    "title": "EmuDeck Start Menu links",
-    "description": "The EmuDeck app will restart explorer.exe to reset the Start Menu cache that prevented the EmuDeck icons to be shown",
-    "image": "false"
-  },
-  {
-    "title": "Import / Export",
-    "description": "Export your EmuDeck installation to another device. Steam Deck to Steam Machine, Linux <-> Windows, etc.",
-    "image": "false"
-  },
-  {
-    "title": "Several Bug fixes",
-    "description": "<div style='text-align:left'><p><strong>Azahar:</strong>sysdata now linked to bios/azahar/keys instead of bios/azahar</p><p><strong>Dolphin:</strong>Downloads the latest release instead of an old fixed release</p><p><strong>Eden:</strong>New BIOS/firmware check</p><p><strong>ES-DE:</strong>picks the right RPCS3 variant per file type (directory or ISO)</p><p>Gamelists now live in storage/es-de/gamelists through a link created on install and init. This should improve updating ESDE in the future</p><p><strong>Launchers:</strong>FullScreen popup should now close after launching an emulator. This pop up is necessary to avoid Steam stealing focus when launching Emulators</p><p><strong>RetroArch</strong>: New buildbot downloader that fetches the cheats database into storage/retroarch/cheats and the PPSSPP assets into bios/PPSSPP when the folders are empty</p><p><strong>Steam ROM Manager:</strong>New parser Sony PlayStation 3 - RPCS3 (ISO).</p><p>Safer detection of steamDirectory and parsers on fresh installs</p><p><strong>PCSX2:</strong>Executable renamed before moving into place, which fixes updates.</p><p><strong>Primehack:</strong>Downloads the latest GitHub release instead of 1.0.7a</p><p><strong>RPCS3:</strong>config.yml cleaned of obsolete keys</p><p><strong>Ryujinx:</strong>SDL3 migration. Config bumped to version 73</p><p><strong>ShadPS4:</strong>sys_modules linked to bios/shadps4/sys_modules</p><p>Added missing translations and cosmetic improvements to the EmuDeck app. New EmuDeck Store link. Release channel selector. Add emulators to Steam</p><p>Fixed dynamic parsers for SRM - Mgba standalone for GameBoy & GameBoy Color</p></div>",
-    "image": "false"
+    "title": "Steam Frame Fix",
+    "description": "Fixes a problem launching the AppImage in the latest SteamOS ARM build",
+    "image": "banner_steamframe.jpg"
   }
 ]
